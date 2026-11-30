@@ -59,5 +59,5 @@ export function isDayUnlocked(
 }
 
 export function getUnlockMessage(day: number): string {
-  return `Dieses Glas öffnet sich am ${day}. Dezember ${CALENDAR_YEAR} um 8:00 Uhr.`;
+  return `Dieses Türchen öffnet sich am ${day}. Dezember ${CALENDAR_YEAR} um 8:00 Uhr.`;
 }
