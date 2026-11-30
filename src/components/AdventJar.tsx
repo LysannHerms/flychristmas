@@ -70,16 +70,16 @@ export default function AdventJar({
     };
   }, [day]);
 
-  function handleClick() {
-    if (!isDayUnlocked(day) || opened) return;
+ function handleClick() {
+  if (opened) return;
 
-    setOpened(true);
+  setOpened(true);
 
-    window.setTimeout(
-      () => navigate(`/tag/${day}`),
-      1250,
-    );
-  }
+  window.setTimeout(
+    () => navigate(`/tag/${day}`),
+    1250,
+  );
+}
 
   const sizeClass = featureDays.has(day)
     ? "advent-jar--feature"
@@ -106,7 +106,6 @@ export default function AdventJar({
           ? `Türchen ${day} öffnen`
           : getUnlockMessage(day)
       }
-      aria-disabled={!unlocked}
       title={
         unlocked
           ? `Türchen ${day}`
