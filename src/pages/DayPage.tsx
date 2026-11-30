@@ -42,6 +42,10 @@ export default function DayPage() {
   const [searchParams] = useSearchParams();
 
   const dayNumber = Number(day);
+  const validDay =
+    Number.isInteger(dayNumber) &&
+    dayNumber >= 1 &&
+    dayNumber <= 24;
 
   const [item, setItem] =
     useState<CalendarDay | null>(null);
@@ -72,6 +76,49 @@ export default function DayPage() {
       cancelled = true;
     };
   }, [dayNumber]);
+
+  if (!validDay) {
+    return (
+      <main className="day-page">
+        <h1>Dieses Türchen gibt es nicht.</h1>
+
+        <Link to="/">
+          Zurück zum Kalender
+        </Link>
+      </main>
+    );
+  }
+
+  // Diese Prüfung muss vor dem Supabase-Ergebnis stehen:
+  // Die RLS blendet zukünftige Datensätze vollständig aus.
+  // Ohne diese Reihenfolge würde ein gesperrtes Türchen daher
+  // fälschlich wie ein nicht vorhandenes Türchen aussehen.
+  if (!isDayUnlocked(dayNumber)) {
+    return (
+      <main className="day-page">
+        <p className="day-date">
+          {dayNumber}. Dezember
+        </p>
+
+        <div className="day-paper">
+          <span className="eyebrow">
+            NOCH VERSCHLOSSEN
+          </span>
+
+          <h1>Geduld, kleine Gurke!</h1>
+
+          <p>{getUnlockMessage(dayNumber)}</p>
+
+          <Link
+            className="back-link"
+            to="/"
+          >
+            Zurück zum Kalender
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   if (loadState === "loading") {
     return (
@@ -111,33 +158,6 @@ export default function DayPage() {
         <Link to="/">
           Zurück zum Kalender
         </Link>
-      </main>
-    );
-  }
-
-  if (!isDayUnlocked(item.day)) {
-    return (
-      <main className="day-page">
-        <p className="day-date">
-          {item.day}. Dezember
-        </p>
-
-        <div className="day-paper">
-          <span className="eyebrow">
-            NOCH VERSCHLOSSEN
-          </span>
-
-          <h1>Geduld, kleine Gurke!</h1>
-
-          <p>{getUnlockMessage(item.day)}</p>
-
-          <Link
-            className="back-link"
-            to="/"
-          >
-            Zurück zum Kalender
-          </Link>
-        </div>
       </main>
     );
   }

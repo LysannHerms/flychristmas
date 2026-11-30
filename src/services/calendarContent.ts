@@ -4,6 +4,7 @@ import type {
   ContentType,
 } from "../data/calendar";
 import { supabase } from "../auth/supabase";
+import { isLocalPreview } from "../utils/calendarTime";
 
 const IMAGE_BUCKET = "calendar-images";
 const SIGNED_URL_DURATION = 60 * 60;
@@ -101,11 +102,24 @@ export async function getCalendarDay(
     );
   }
 
-  const { data, error } = await supabase
-    .from("calendar_days")
-    .select(CALENDAR_DAY_COLUMNS)
-    .eq("day", day)
-    .maybeSingle();
+  const previewCode =
+    import.meta.env.VITE_CALENDAR_PREVIEW_CODE?.trim();
+
+  const result =
+    isLocalPreview() && previewCode
+      ? await supabase
+          .rpc("get_calendar_day_preview", {
+            p_day: day,
+            p_preview_code: previewCode,
+          })
+          .maybeSingle()
+      : await supabase
+          .from("calendar_days")
+          .select(CALENDAR_DAY_COLUMNS)
+          .eq("day", day)
+          .maybeSingle();
+
+  const { data, error } = result;
 
   if (error) throw error;
   if (!data) return null;

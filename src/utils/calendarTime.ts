@@ -1,12 +1,17 @@
 
 export const CALENDAR_YEAR = 2026;
-export const UNLOCK_HOUR = 7;
+export const UNLOCK_HOUR = 8;
 export const TIME_ZONE = "Europe/Berlin";
 
-// TESTMODUS
-// true  = Alle Gläser lassen sich öffnen
-// false = Freischaltung erst am jeweiligen Dezembertag
-export const DEV_MODE = true;
+export function isLocalPreview(): boolean {
+  if (typeof window === "undefined") return false;
+
+  return (
+    import.meta.env.DEV &&
+    (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+  );
+}
 
 function berlinDateParts(now: Date) {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -35,8 +40,10 @@ export function isDayUnlocked(
 ): boolean {
   if (day < 1 || day > 24) return false;
 
-  // Im Testmodus sind alle 24 Gläser freigeschaltet.
-  if (DEV_MODE) return true;
+  // Nur der lokale Vite-Entwicklungsserver darf alle
+  // Türchen vorab anzeigen. Diese Ausnahme greift nicht
+  // auf GitHub Pages oder einer anderen Veröffentlichung.
+  if (isLocalPreview()) return true;
 
   const date = berlinDateParts(now);
 
@@ -52,5 +59,5 @@ export function isDayUnlocked(
 }
 
 export function getUnlockMessage(day: number): string {
-  return `Dieses Glas öffnet sich am ${day}. Dezember ${CALENDAR_YEAR} um 7:00 Uhr.`;
+  return `Dieses Glas öffnet sich am ${day}. Dezember ${CALENDAR_YEAR} um 8:00 Uhr.`;
 }
