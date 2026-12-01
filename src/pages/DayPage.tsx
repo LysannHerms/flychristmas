@@ -203,7 +203,7 @@ export default function DayPage() {
 
         <h1>{item.title}</h1>
 
-        <p className="whitespace-pre-wrap">{item.message}</p>
+        <p style={{ whiteSpace: "pre-wrap" }}>{item.message}</p>
 
         {isDrumMachine && (
           <AppUnlockPanel
