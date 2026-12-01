@@ -283,10 +283,6 @@ h2,
   transform: rotate(-24deg) scale(0.82);
 }
 
-.advent-jar--locked {
-  cursor: default;
-  filter: saturate(0.8) brightness(0.88);
-}
 
 .advent-jar--opening {
   z-index: 3;
