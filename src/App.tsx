@@ -16,6 +16,8 @@ import DayPage from "./pages/DayPage";
 import KeyPage from "./pages/KeyPage";
 import DrumMachinePage from "./pages/DrumMachinePage";
 import SoundLabPage from "./pages/SoundLabPage";
+import OcarinaPage from "./pages/OcarinaPage";
+import SignalTuningPage from "./pages/SignalTuningPage";
 import "./unlocks.css";
 
 function ProtectedRoutes() {
@@ -74,6 +76,16 @@ export default function App() {
             <Route
               path="/tag/:day"
               element={<DayPage />}
+            />
+
+            <Route
+              path="/tag/6/signal-tuning"
+              element={<SignalTuningPage />}
+            />
+
+            <Route
+              path="/tag/12/ocarina"
+              element={<OcarinaPage />}
             />
 
             <Route

@@ -176,6 +176,9 @@ export default function DayPage() {
   const isDrumMachine =
     item.appId === "drum-machine";
 
+  const isOcarina = item.day === 12;
+  const isSignalTuning = item.day === 6;
+
   const isSoundLab =
     item.appId === "sound-labor";
 
@@ -205,6 +208,18 @@ export default function DayPage() {
 
         <p style={{ whiteSpace: "pre-wrap" }}>{item.message}</p>
 
+        {isSignalTuning && (
+          <Link className="content-link" to="/tag/6/signal-tuning">
+            Signal empfangen →
+          </Link>
+        )}
+
+        {isOcarina && (
+          <Link className="content-link" to="/tag/12/ocarina">
+            Ocarina spielen →
+          </Link>
+        )}
+
         {isDrumMachine && (
           <AppUnlockPanel
             appId="drum-machine"
@@ -219,7 +234,7 @@ export default function DayPage() {
           />
         )}
 
-        {item.image && (
+        {!isSignalTuning && item.image && (
           <img
             className="day-image"
             src={item.image}
