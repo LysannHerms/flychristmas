@@ -229,7 +229,7 @@ export default function SignalTuning() {
       {solved ? (
         <div className="st-success">
           <h2>Signal empfangen!</h2>
-          <p>Ein kleiner Ausflug in die Welt der Sounds – für uns zwei.</p>
+        
           <button type="button" className="st-hint-button" onClick={reset}>Erneut abstimmen</button>
         </div>
       ) : (
