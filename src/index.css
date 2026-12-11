@@ -598,3 +598,36 @@ h2,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Kompakteres Layout für Türchen mit Audioplayer */
+
+.day-page:has(.storm-player) {
+  justify-content: flex-start;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.day-paper:has(.storm-player) {
+  padding: 28px 14px;
+}
+
+.day-paper:has(.storm-player) .day-illustration {
+  margin: 0 auto 12px;
+  font-size: 42px;
+}
+
+.day-paper:has(.storm-player) > h1 {
+  margin: 0 0 16px;
+}
+
+.day-paper:has(.storm-player) > p {
+  margin: 0 0 20px;
+}
+
+.day-paper:has(.storm-player) .content-link {
+  margin: 8px 0;
+}
+
+.day-paper:has(.storm-player) .back-link {
+  margin-top: 24px;
+}

@@ -1,0 +1,66 @@
+.storm-player { 
+    width: min(100%, 440px); 
+    margin: 24px auto; 
+    padding: 26px 20px; 
+    border-radius: 20px; 
+    background: var(--navy); 
+    color: #b4cde8; 
+    text-align: center; 
+}
+
+.storm-player h2 { 
+    color: #b4cde8; 
+    margin: 12px 0 6px; 
+    font-size: clamp(1.3rem, 5vw, 2rem); 
+}
+.storm-player p { 
+    color: #b4cde8; 
+    margin: 8px 0 20px; 
+}
+.storm-symbol { 
+    width: 96px; 
+    color: #b4cde8; 
+    filter: drop-shadow(0 0 8px #6790c3); 
+}
+
+.storm-wave { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 3px; 
+    height: 45px; 
+}
+
+.storm-wave span { 
+    flex: 1; 
+    max-width: 4px; 
+    background: var(--olive); 
+    border-radius: 3px; 
+}
+
+.storm-player input { 
+    width: 100%; 
+    accent-color: var(--olive); 
+}
+.storm-times { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 12px; 
+}
+.storm-play { 
+    display: block; 
+    margin: 16px auto; 
+    width: 60px; 
+    height: 60px; 
+    border: 0; 
+    border-radius: 50%; 
+    background: var(--olive); 
+    color: var(--navy); 
+    font-size: 24px; 
+    font-family: "PP Gosha Sans";
+    cursor: pointer; 
+}
+.storm-player small { 
+    color: #b4cde8; 
+    font-size: 11px; 
+}

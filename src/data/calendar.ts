@@ -18,6 +18,7 @@ export interface CalendarDay {
   message: string;
   url?: string;
   image?: string;
+  audioUrl?: string;
   appId?: string;
   appData?: CalendarAppData;
   hasNfcBonus?: boolean;

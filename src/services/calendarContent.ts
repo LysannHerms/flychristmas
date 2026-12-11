@@ -10,7 +10,7 @@ const IMAGE_BUCKET = "calendar-images";
 const SIGNED_URL_DURATION = 60 * 60;
 
 const CALENDAR_DAY_COLUMNS =
-  "day, title, content_type, message, image_path, link_url, app_id, app_data";
+  "day, title, content_type, message, image_path, audio_url, link_url, app_id, app_data";
 
 interface CalendarDayRow {
   day: number;
@@ -18,6 +18,7 @@ interface CalendarDayRow {
   content_type: string;
   message: string | null;
   image_path: string | null;
+  audio_url: string | null;
   link_url: string | null;
   app_id: string | null;
   app_data: unknown;
@@ -57,6 +58,7 @@ async function mapCalendarDay(
   data: CalendarDayRow,
 ): Promise<CalendarDay> {
   let imageUrl: string | undefined;
+  let audioUrl: string | undefined;
 
   if (data.image_path) {
     const imagePath =
@@ -80,13 +82,27 @@ async function mapCalendarDay(
 
     imageUrl = signedImage.signedUrl;
   }
+if (data.audio_url) {
+  const audioPath = data.audio_url.replace(/^\/+/, "");
 
+  const { data: signedAudio, error: audioError } =
+    await supabase!.storage
+      .from(IMAGE_BUCKET)
+      .createSignedUrl(audioPath, SIGNED_URL_DURATION);
+
+  if (audioError) {
+    console.error("Audio konnte nicht geladen werden:", audioError);
+  } else {
+    audioUrl = signedAudio.signedUrl;
+  }
+}
   return {
     day: data.day,
     title: data.title,
     type: data.content_type as ContentType,
     message: data.message ?? "",
     image: imageUrl,
+    audioUrl: audioUrl,
     url: data.link_url ?? undefined,
     appId: data.app_id ?? undefined,
     appData: parseAppData(data.app_data),

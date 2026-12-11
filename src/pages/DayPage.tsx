@@ -9,6 +9,7 @@ import {
 } from "react-router-dom";
 import type { CalendarDay } from "../data/calendar";
 import AppUnlockPanel from "../components/AppUnlockPanel";
+import StormPlayer from "../components/StormPlayer";
 import MysterySong from "../components/MysterySong";
 import { getMiniApp } from "../miniApps/miniAppRegistry";
 import { getCalendarDay } from "../services/calendarContent";
@@ -214,12 +215,15 @@ export default function DayPage() {
           </Link>
         )}
 
-        {isOcarina && (
-          <Link className="content-link" to="/tag/12/ocarina">
-            Ocarina spielen →
-          </Link>
-        )}
+        {item.audioUrl && (
+  <StormPlayer key={item.audioUrl} url={item.audioUrl} />
+)}
 
+{isOcarina && (
+  <Link className="content-link" to="/tag/12/ocarina">
+    Ocarina spielen →
+  </Link>
+)}
         {isDrumMachine && (
           <AppUnlockPanel
             appId="drum-machine"
