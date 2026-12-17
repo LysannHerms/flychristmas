@@ -43,23 +43,23 @@ const MAX_EXPORT_SECONDS = 5 * 60;
 const DEFAULT_TRACK_VOLUME = 1;
 
 const pads: PadDefinition[] = [
-  { id: "kick", label: "KICK" },
-  { id: "snare", label: "SNARE" },
-  { id: "closedHat", label: "CLOSED HAT" },
-  { id: "openHat", label: "OPEN HAT" },
-  { id: "clap", label: "CLAP" },
-  { id: "rim", label: "RIM" },
-  { id: "tom1", label: "TOM 1" },
-  { id: "tom2", label: "TOM 2" },
-  { id: "shaker", label: "SHAKER" },
-  { id: "crash", label: "CRASH" },
-  { id: "perc1", label: "PERC 1" },
-  { id: "perc2", label: "PERC 2" },
-  { id: "user1", label: "USER 1" },
-  { id: "user2", label: "USER 2" },
-  { id: "user3", label: "USER 3" },
-  { id: "user4", label: "USER 4" },
-];
+  { id: "kick", label: "A1" },
+  { id: "snare", label: "A2" },
+  { id: "closedHat", label: "A3" },
+  { id: "openHat", label: "A4" },
+  { id: "clap", label: "B1" },
+  { id: "rim", label: "B2" },
+  { id: "tom1", label: "B3" },
+  { id: "tom2", label: "B4" },
+  { id: "shaker", label: "C1" },
+  { id: "crash", label: "C2" },
+  { id: "perc1", label: "C3" },
+  { id: "perc2", label: "C4" },
+  { id: "user1", label: "D1" },
+  { id: "user2", label: "D2" },
+  { id: "user3", label: "D3" },
+  { id: "user4", label: "D4" },
+]; 
 
 function createEmptyPattern(): Pattern {
   return pads.map(() =>
