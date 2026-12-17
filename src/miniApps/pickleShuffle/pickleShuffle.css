@@ -1,0 +1,169 @@
+.day-page:has(.pickle-shuffle) {
+  padding: clamp(18px, 3.5vh, 36px) 12px;
+  gap: 13px;
+}
+.day-page:has(.pickle-shuffle) .day-date {
+  color: #c9d576;
+  font-size: clamp(1.05rem, 3.6vw, 1.4rem);
+  letter-spacing: .07em;
+}
+.day-paper:has(.pickle-shuffle) {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: #ebf4ff;
+  width: min(100%, 480px);
+}
+.day-paper:has(.pickle-shuffle) > h1 {
+  margin: 0 0 12px;
+  color: #edf5ff;
+  letter-spacing: -.04em;
+  line-height: 1.03;
+  font-size: clamp(2.1rem, 9.5vw, 3.35rem);
+}
+.day-paper:has(.pickle-shuffle) > p {
+  margin: 0 auto 15px;
+  line-height: 1.45;
+}
+.day-paper:has(.pickle-shuffle) > p:empty { display: none; }
+.day-paper:has(.pickle-shuffle) .back-link { color: #acc9ec; margin-top: 21px; }
+.day-paper:has(.pickle-shuffle) .mystery-song:not(.is-revealed) {
+  min-height: 58px;
+  height: 58px;
+  margin-top: 16px;
+}
+.day-paper:has(.pickle-shuffle) .mystery-song__cover {
+  background: var(--navy);
+  padding: 0;
+}
+.day-paper:has(.pickle-shuffle) .mystery-song__play { color: #c9d576; }
+.pickle-shuffle {
+  --ink: #0c1027;
+  --sky: #a4cdf9;
+  width: min(100%, max(340px, 55svh));
+  margin: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ps-bar, .ps-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ps-bar { margin-bottom: 10px; }
+.ps-score {
+  margin-right: auto;
+  font: 700 clamp(16px, 4vw, 19px) "PP Gosha Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.ps-bar button, .ps-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 clamp(9px, 3vw, 15px);
+  min-height: 40px;
+  border-radius: 30px;
+  color: #daebff;
+  font: 600 14px system-ui, sans-serif;
+  background: transparent;
+  border: 1px solid #678ec2;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ps-bar [aria-pressed=true] {
+  background: #d3de79;
+  border-color: #d3de79;
+  color: var(--ink);
+}
+.ps-actions { margin-top: 14px; }
+.ps-actions button {
+  flex: 1;
+  background: var(--sky);
+  color: var(--ink);
+  min-height: 45px;
+  border: none;
+}
+.ps-actions button:last-child { background: #25395e; color: #e4f2ff; }
+.ps-actions button:disabled, .ps-bar button:disabled { opacity: .53; cursor: default; }
+.pickle-shuffle button:enabled:not([aria-disabled=true]):active { filter: brightness(.86); }
+.pickle-shuffle :focus-visible { outline: 3px solid #ffef98; outline-offset: 2px; }
+.ps-tip { margin-top: 12px; font-size: 13px; color: #bbd0ea; }
+.ps-board {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  background: var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px #5474a0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ps-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / var(--size));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transition: transform 145ms ease-out;
+  touch-action: manipulation;
+}
+.ps-tile[aria-disabled=false] { cursor: pointer; }
+.ps-board .ps-tile:focus-visible { outline-offset: -4px; z-index: 1; border-radius: 7px; }
+.ps-crop { position: absolute; inset: 1.3px; border-radius: 5px; overflow: hidden; }
+.ps-sheet { position: absolute; width: calc(100% * var(--size)); aspect-ratio: 1; }
+.ps-art, .ps-whole {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #c5dcf4;
+}
+.ps-number {
+  position: absolute;
+  inset: auto auto 5px 5px;
+  padding: 3px 4px;
+  min-width: 1.65em;
+  color: white;
+  background: #080d27e8;
+  font: bold clamp(13px, 3.5vw, 16px) system-ui, sans-serif;
+  border-radius: 5px;
+}
+/* Ersatzmotiv aus dem vorhandenen Gurkensticker. */
+.ps-poster {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 41% 58%, #ffe8ac 0 23%, #ff997e 23.2% 32%,
+    #e76475 32.2% 41%, #613775 41.2% 47%, #202651 47.2% 56%,
+    #4b7cba 56.2% 65%, #a4d5fb 65.2% 73%, #ffe8ac 73.2%);
+}
+.ps-poster::before {
+  content: "";
+  position: absolute;
+  inset: 5% 0;
+  background: url("../../assets/decorations/cucumbers/Gurke2.webp") center / contain no-repeat;
+  transform: rotate(13deg);
+  filter: drop-shadow(4px 6px 0 #161831);
+}
+.ps-poster i {
+  position: absolute;
+  clip-path: polygon(50% 0, 60% 37%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 37%);
+  background: #fff3cc;
+  width: 13%;
+  aspect-ratio: .79;
+  top: 7%;
+  left: 12%;
+}
+.ps-poster i:nth-child(2) { width: 7%; top: 19%; left: 24%; }
+.ps-poster i:nth-child(3) { width: 18%; top: 69%; left: 74%; }
+.ps-poster i:nth-child(4) { width: 8%; top: 64%; left: 88%; }
+@media (hover: hover) {
+  .ps-tile[aria-disabled=false]:hover .ps-crop { box-shadow: inset 0 0 0 2px white; filter: brightness(1.12); }
+  .ps-bar button:enabled:hover, .ps-actions button:enabled:hover { border-color: white; filter: brightness(1.12); }
+}
+@media (max-width: 365px) {
+  .ps-bar button { padding: 0 8px; gap: 4px; font-size: 13px; }
+}

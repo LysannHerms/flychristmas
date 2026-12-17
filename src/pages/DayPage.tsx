@@ -11,7 +11,7 @@ import type { CalendarDay } from "../data/calendar";
 import AppUnlockPanel from "../components/AppUnlockPanel";
 import StormPlayer from "../components/StormPlayer";
 import MysterySong from "../components/MysterySong";
-import { getMiniApp } from "../miniApps/miniAppRegistry";
+import { getMiniApp, PUZZLE_ID } from "../miniApps/miniAppRegistry";
 import { getCalendarDay } from "../services/calendarContent";
 import {
   isDayUnlocked,
@@ -168,20 +168,21 @@ export default function DayPage() {
     Boolean(item.bonusToken) &&
     searchParams.get("bonus") === item.bonusToken;
 
-  const MiniAppComponent =
-    getMiniApp(item.appId)?.Component;
+  const appId = item.day === 22 ? PUZZLE_ID : item.appId;
+  const MiniAppComponent = getMiniApp(appId)?.Component;
+  const isPuzzle = appId === PUZZLE_ID;
 
   const isCucumberOracle =
-    item.appId === "cucumber-oracle";
+    appId === "cucumber-oracle";
 
   const isDrumMachine =
-    item.appId === "drum-machine";
+    appId === "drum-machine";
 
   const isOcarina = item.day === 12;
   const isSignalTuning = item.day === 6;
 
   const isSoundLab =
-    item.appId === "sound-labor";
+    appId === "sound-labor";
 
   return (
     <main className="day-page">
@@ -238,7 +239,11 @@ export default function DayPage() {
           />
         )}
 
-        {!isSignalTuning && item.image && (
+        {isPuzzle && MiniAppComponent && (
+          <MiniAppComponent item={item} />
+        )}
+
+        {!isPuzzle && !isSignalTuning && item.image && (
           <img
             className="day-image"
             src={item.image}
@@ -259,7 +264,7 @@ export default function DayPage() {
           </a>
         ) : null}
 
-        {MiniAppComponent && (
+        {!isPuzzle && MiniAppComponent && (
           <MiniAppComponent item={item} />
         )}
 

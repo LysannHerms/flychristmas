@@ -74,13 +74,14 @@ async function mapCalendarDay(
         SIGNED_URL_DURATION,
       );
 
-    if (imageError) {
+    if (imageError && data.day !== 22) {
       throw new Error(
         `Das Bild "${imagePath}" konnte nicht geladen werden: ${imageError.message}`,
       );
     }
 
-    imageUrl = signedImage.signedUrl;
+    // Türchen 22 hat ein eigenes Ersatzmotiv, auch bei fehlender Datei.
+    imageUrl = signedImage?.signedUrl;
   }
 if (data.audio_url) {
   const audioPath = data.audio_url.replace(/^\/+/, "");
